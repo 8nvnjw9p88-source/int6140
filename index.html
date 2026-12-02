@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成式人工智能与新闻编辑室的重塑：效率红利，还是判断成本？ · INT6140 ePortfolio</title>
+<style>
+:root {
+  --ink:#16202b; --ink2:#4a5d70; --blue:#1d3f63; --blue2:#2f6f96;
+  --line:#dde5ee; --mist:#eef3f8; --warm:#b8623c; --paper:#fff; --bg:#fbfcfd;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px; line-height:1.95; -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.wrap { max-width:1180px; margin:0 auto; padding:0 32px; display:grid;
+  grid-template-columns:210px minmax(0,760px); gap:64px; align-items:start; }
+/* 封面 */
+.hero { border-bottom:1px solid var(--line); background:
+  linear-gradient(180deg,#fff 0%,#fbfcfd 100%); }
+.hero-in { max-width:1180px; margin:0 auto; padding:88px 32px 56px; }
+.kicker { font-size:12px; letter-spacing:.22em; color:var(--blue2); text-transform:uppercase; margin:0 0 22px; }
+.hero h1 { font-size:38px; line-height:1.42; margin:0 0 22px; letter-spacing:.01em; font-weight:600; max-width:18em; }
+.hero h1 em { font-style:normal; color:var(--warm); }
+.hero .sub { font-size:15.5px; color:var(--ink2); max-width:44em; margin:0 0 34px; }
+.hero .byline { display:flex; gap:26px; flex-wrap:wrap; font-size:13px; color:#7d8c9b;
+  border-top:1px solid var(--line); padding-top:22px; }
+.hero .byline b { color:var(--ink2); font-weight:600; }
+.site-link { margin:18px 0 0; font-size:13px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.sl-tag { color:#8e9cab; font-size:10.5px; letter-spacing:.14em; border:1px solid var(--line);
+  padding:2px 8px; border-radius:2px; white-space:nowrap; }
+.site-link a { color:var(--blue2); text-decoration:none; border-bottom:1px solid #c3d5e3;
+  word-break:break-all; font-size:12.5px; }
+.site-link a:hover { border-bottom-color:var(--blue2); }
+.sl-todo { color:#c2a08c; font-size:12px; }
+/* 侧栏 */
+nav { position:sticky; top:0; padding:56px 0; font-size:13.5px; }
+nav a { display:flex; gap:12px; padding:9px 0; color:#7d8c9b; text-decoration:none;
+  border-bottom:1px solid transparent; transition:.2s; line-height:1.5; }
+nav a span { color:#b6c2cd; font-variant-numeric:tabular-nums; font-size:12px; padding-top:2px; }
+nav a:hover { color:var(--blue); }
+nav a:hover span { color:var(--warm); }
+/* 章节 */
+main { padding:56px 0 120px; }
+.sec { padding:46px 0 10px; border-top:1px solid var(--line); margin-bottom:8px; }
+.sec:first-child { border-top:none; padding-top:0; }
+.sec-head { display:flex; gap:18px; align-items:baseline; margin-bottom:26px; }
+.sec-no { font-size:13px; letter-spacing:.12em; color:var(--warm); font-weight:700;
+  border:1px solid #e8d3c7; border-radius:2px; padding:3px 8px; line-height:1; }
+.sec h2 { font-size:23px; margin:0; font-weight:600; letter-spacing:.01em; line-height:1.5; }
+.sec-body p { margin:0 0 20px; text-align:justify; }
+.sec-body strong { font-weight:600; color:var(--blue); }
+.sec-body p::first-letter { }
+/* 图表 */
+.fig { margin:34px 0 38px; padding:26px 26px 18px; background:var(--paper);
+  border:1px solid var(--line); border-radius:4px; }
+.fig-svg { width:100%; height:auto; display:block; }
+.fig figcaption { font-size:12.5px; color:#7d8c9b; margin-top:14px; padding-top:12px;
+  border-top:1px dashed var(--line); line-height:1.7; }
+.fig figcaption b { color:var(--warm); margin-right:8px; }
+/* 文献证据卡 */
+.evi { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.evi-card { border:1px solid var(--line); border-radius:4px; padding:14px 15px 12px; background:#fff; }
+.evi-tag { display:block; font-size:11px; color:#8e9cab; letter-spacing:.04em; }
+.evi-big { display:block; font-size:17px; color:var(--blue); margin:6px 0 2px; font-weight:700; }
+.evi-sub { display:block; font-size:12px; color:var(--warm); margin-bottom:8px; }
+.evi-src { display:block; font-size:11px; color:#7d8c9b; line-height:1.6; }
+.evi-kind { display:inline-block; margin-top:7px; font-size:10px; color:#8e9cab;
+  border:1px solid var(--line); border-radius:2px; padding:1px 6px; }
+.evi-note { font-size:11.5px; color:#8e9cab; margin:10px 0 0; line-height:1.7; }
+/* 矩阵表 */
+table.mx { width:100%; border-collapse:collapse; font-size:13px; line-height:1.7; }
+table.mx th, table.mx td { text-align:left; padding:11px 12px; border-bottom:1px solid var(--line);
+  vertical-align:top; }
+table.mx thead th { font-size:12px; color:#8e9cab; font-weight:600; letter-spacing:.04em;
+  border-bottom:1.5px solid var(--line); }
+table.mx tbody th { color:var(--blue); font-weight:600; white-space:nowrap; }
+table.mx td:last-child { background:#f6f9fc; color:var(--blue); font-weight:500; }
+table.mx tr.hi td:last-child { background:#fdf4ef; color:var(--warm); }
+/* 机制卡 */
+.mech { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+.mech-card { border:1px solid var(--line); border-radius:4px; padding:16px 18px 14px; background:#fff; }
+.mech-no { font-size:11px; color:var(--warm); font-weight:700; letter-spacing:.1em; }
+.mech-card h4 { margin:4px 0 8px; font-size:14.5px; font-weight:600; color:var(--blue); }
+.mech-card p { margin:0; font-size:12.5px; line-height:1.75; color:var(--ink2); text-align:left; }
+.pilot { margin-top:18px; border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+.pilot-h { font-size:12px; letter-spacing:.08em; color:var(--blue); background:var(--mist);
+  padding:9px 16px; font-weight:600; }
+.pilot-track { display:grid; grid-template-columns:1fr 1fr 1fr; }
+.pilot-ph { padding:14px 16px; border-right:1px solid var(--line); font-size:12px; line-height:1.7; }
+.pilot-ph.last { border-right:none; background:#fcfdfe; }
+.pilot-ph span { display:block; color:var(--warm); font-size:11px; letter-spacing:.06em; }
+.pilot-ph b { display:block; font-size:13px; margin:2px 0 4px; color:var(--blue); }
+.pilot-ph em { font-style:normal; color:#7d8c9b; }
+.pilot-note { font-size:11.5px; color:#8e9cab; padding:9px 16px; border-top:1px dashed var(--line); }
+/* 职业时间轴 */
+.tlx { border-top:1px solid var(--line); }
+.tlx-row { display:grid; grid-template-columns:96px 1fr 150px; gap:14px; align-items:baseline;
+  padding:11px 2px; border-bottom:1px solid var(--line); font-size:13px; }
+.tlx-y { color:var(--warm); font-variant-numeric:tabular-nums; font-size:12px; letter-spacing:.02em; }
+.tlx-org { color:var(--ink); }
+.tlx-cap { color:#8e9cab; font-size:12px; text-align:right; }
+/* 认知时间线 */
+.tlc { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.tlc-card { border:1px solid var(--line); border-top:3px solid var(--blue2); border-radius:3px;
+  padding:14px 13px 12px; background:#fff; }
+.tlc-tag { font-size:11px; letter-spacing:.08em; color:var(--warm); font-weight:700; }
+.tlc-old { margin:7px 0 4px; font-size:12px; line-height:1.7; color:#9aa8b6; }
+.tlc-arrow { display:block; font-size:11px; color:var(--blue2); margin:2px 0; }
+.tlc-new { margin:0; font-size:12.5px; line-height:1.7; color:var(--blue); font-weight:600; }
+.tlc-note { font-size:11.5px; color:#8e9cab; margin:10px 0 0; }
+table.log { width:100%; border-collapse:collapse; font-size:11.5px; line-height:1.65; }
+table.log th, table.log td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.log thead th { font-size:10.5px; color:#8e9cab; letter-spacing:.04em; border-bottom:1.5px solid var(--line); font-weight:600; }
+table.log tbody th { color:var(--blue); font-weight:600; white-space:nowrap; }
+table.log td:nth-child(3) { color:#9aa8b6; }
+/* 归档信息 */
+.arc { font-size:12.5px; color:var(--ink2); }
+.arc table { width:100%; border-collapse:collapse; }
+.arc td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+.arc td:first-child { width:110px; color:var(--blue); font-weight:600; white-space:nowrap; }
+/* 路线图 */
+.rm { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+.rm-phase { border-top:3px solid var(--blue2); padding-top:14px; }
+.rm-date { display:block; font-size:11.5px; color:#8e9cab; letter-spacing:.04em; }
+.rm-phase b { display:block; font-size:14.5px; color:var(--blue); margin:3px 0 10px; }
+.rm-phase ul { margin:0; padding-left:16px; font-size:12.5px; line-height:1.85; color:var(--ink2); }
+.rm-note { font-size:12.5px; color:#7d8c9b; margin:18px 0 0; }
+/* 文献 */
+ol.refs { padding-left:0; list-style:none; counter-reset:r; font-size:13px; line-height:1.8; color:var(--ink2); }
+ol.refs li { margin-bottom:11px; padding-left:26px; position:relative; text-align:left; word-break:break-word; }
+ol.refs li::before { counter-increment:r; content:counter(r); position:absolute; left:0; color:#b6c2cd;
+  font-size:11.5px; font-variant-numeric:tabular-nums; }
+/* 声明 */
+.decl { background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--warm);
+  padding:24px 26px; font-size:13.5px; line-height:1.9; color:var(--ink2); border-radius:2px; }
+.decl h3 { margin:0 0 12px; font-size:15px; color:var(--ink); font-weight:600; }
+.decl p { margin:0 0 12px; }
+.decl p:last-child { margin-bottom:0; }
+.decl table { width:100%; border-collapse:collapse; font-size:12.5px; margin:12px 0 4px; }
+.decl td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+.decl td:first-child { width:112px; color:var(--blue); font-weight:600; }
+/* 页脚 */
+footer { border-top:1px solid var(--line); padding:30px 32px 60px; }
+.foot-in { max-width:1180px; margin:0 auto; font-size:12px; color:#93a1af; display:flex;
+  justify-content:space-between; gap:20px; flex-wrap:wrap; }
+/* 响应式 */
+@media screen and (max-width:900px) {
+  .wrap { grid-template-columns:1fr; gap:0; padding:0 20px; }
+  nav { position:static; padding:22px 0 6px; display:flex; gap:18px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); font-size:12.5px; }
+  nav a { padding:4px 0; border-bottom:none; }
+  nav a span { display:none; }
+  .hero-in { padding:54px 20px 40px; }
+  .hero h1 { font-size:27px; }
+  main { padding:34px 0 70px; }
+  .sec { padding-top:34px; }
+  .mech, .pilot-track, .evi { grid-template-columns:1fr; }
+  .rm { grid-template-columns:1fr; }
+  .tlc { grid-template-columns:1fr 1fr; }
+  .pilot-ph { border-right:none; border-bottom:1px solid var(--line); }
+  .fig { padding:16px 14px 12px; }
+}
+/* 打印 / PDF */
+@page { size:A4; margin:16mm 14mm; }
+@media print {
+  body { background:#fff; font-size:10.6pt; line-height:1.82; }
+  .hero .byline { display:none; }
+  .site-link { margin:6px 0 0; }
+  .site-link a { font-size:9.5pt; }
+  nav { display:block; position:static; padding:10px 0 14px; border-top:1px solid #ddd;
+    border-bottom:1px solid #ddd; margin-bottom:16px; }
+  nav a { display:inline-block; margin-right:16px; font-size:9pt; color:#555; white-space:nowrap; }
+  nav a span { display:inline; }
+  .wrap { display:block; max-width:none; padding:0; }
+  main { padding:0; }
+  .hero-in { padding:0 0 12px; }
+  .hero h1 { margin-bottom:8px; }
+  .hero .sub { margin-bottom:10px; font-size:10pt; }
+  .hero h1 { font-size:21pt; }
+  .hero { border-bottom:1px solid #ccc; }
+  .sec { border-top:1px solid #ddd; page-break-inside:auto; padding-top:18px; }
+  .sec h2 { font-size:14pt; }
+  .fig, table.mx, .mech, .rm, .pilot { page-break-inside:avoid; }
+  .sec-head { page-break-after:avoid; }
+  a { color:inherit; text-decoration:none; }
+  ol.refs { font-size:9pt; }
+  footer { display:none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <p class="kicker">INT6140 · 工作与人力的未来趋势</p>
+    <h1>生成式人工智能与新闻编辑室的重塑：<br>效率红利，还是判断成本？</h1>
+    <p class="sub">个人数字化反思作品集。以新闻采编与融媒体内容生产为场景，考察生成式 AI 如何重新分配工作流程、雇佣结构与技能价值，并提出一套以人为本的编辑室机制方案。</p>
+    <div class="byline">
+      <span><b>白志鸿</b> · 新兴科技赋能的未来人力 文学硕士</span>
+      <span>香港教育大学 · 全球新兴技术研究所</span>
+      <span>2026 年 12 月</span>
+    </div>
+    <p class="site-link"><span class="sl-tag">在线作品集</span><a href="https://8nvnjw9p88-source.github.io/int6140/">https://8nvnjw9p88-source.github.io/int6140/</a></p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav><a href="#s1"><span>01</span>个人职业画像与未来工作哲学</a><a href="#s2"><span>02</span>前沿科技深度剖析与工作重塑</a><a href="#s3"><span>03</span>未来工作场所环境与员工福祉创新设计</a><a href="#s4"><span>04</span>学期学习反思与职业路线图</a><a href="#s5"><span>05</span>参考文献</a><a href="#s6"><span>06</span>生成式 AI 使用声明</a><a href="#s7"><span>07</span>归档信息</a></nav>
+  <main>
+    <section id="s1" class="sec">
+  <div class="sec-head"><span class="sec-no">01</span><h2>个人职业画像与未来工作哲学</h2></div>
+  <div class="sec-body"><p>我是白志鸿，本科播音与主持艺术，现读香港教育大学&quot;新兴科技赋能的未来人力&quot;文学硕士。四年间在电视台、融媒体中心与通讯社做采编，也在 AI 公司做过行业研究。我的判断是：技术决定任务怎么做，人决定时间归谁。若效率红利只能变成更多产出，人的判断力就退化为审核接口；而新闻的公共利益属性，恰恰靠判断撑着。</p><figure class="fig"><div class="fig-body"><div class="tlx"><div class="tlx-row"><span class="tlx-y">2020—2024</span><span class="tlx-org">本科 · 播音与主持艺术</span><span class="tlx-cap">表达与镜头</span></div><div class="tlx-row"><span class="tlx-y">2021</span><span class="tlx-org">蓝极智教 · 舆情分析</span><span class="tlx-cap">数据与研判</span></div><div class="tlx-row"><span class="tlx-y">2022</span><span class="tlx-org">新华社重庆分社 · 采编实习</span><span class="tlx-cap">采写与核实</span></div><div class="tlx-row"><span class="tlx-y">2024</span><span class="tlx-org">RealAI · AI 行业研究</span><span class="tlx-cap">技术趋势</span></div><div class="tlx-row"><span class="tlx-y">2025 上</span><span class="tlx-org">江北区融媒体中心 · 账号运营</span><span class="tlx-cap">AI 辅助视觉制作</span></div><div class="tlx-row"><span class="tlx-y">2025 下</span><span class="tlx-org">儋州电视台 · 社区新闻单元筹建</span><span class="tlx-cap">机制与审核流程</span></div><div class="tlx-row"><span class="tlx-y">2026—</span><span class="tlx-org">香港教育大学 · 文学硕士</span><span class="tlx-cap">研究方法</span></div></div></div><figcaption><b>图 1</b> 职业时间轴：采编、行业研究与硕士训练的三条经验线。</figcaption></figure><figure class="fig"><div class="fig-body"><svg viewBox="0 0 480 348" role="img" aria-label="六维能力自评雷达图" class="fig-svg"><polygon points="240.0,137.2 258.0,147.6 258.0,168.4 240.0,178.8 222.0,168.4 222.0,147.6" fill="none" stroke="#dde5ee" stroke-width="1"/><polygon points="240.0,116.4 276.0,137.2 276.0,178.8 240.0,199.6 204.0,178.8 204.0,137.2" fill="none" stroke="#dde5ee" stroke-width="1"/><polygon points="240.0,95.6 294.0,126.8 294.0,189.2 240.0,220.4 186.0,189.2 186.0,126.8" fill="none" stroke="#dde5ee" stroke-width="1"/><polygon points="240.0,74.8 312.1,116.4 312.1,199.6 240.0,241.2 167.9,199.6 167.9,116.4" fill="none" stroke="#dde5ee" stroke-width="1"/><polygon points="240.0,54.0 330.1,106.0 330.1,210.0 240.0,262.0 149.9,210.0 149.9,106.0" fill="none" stroke="#dde5ee" stroke-width="1"/><line x1="240" y1="158" x2="240.0" y2="54.0" stroke="#dde5ee" stroke-width="1"/><line x1="240" y1="158" x2="330.1" y2="106.0" stroke="#dde5ee" stroke-width="1"/><line x1="240" y1="158" x2="330.1" y2="210.0" stroke="#dde5ee" stroke-width="1"/><line x1="240" y1="158" x2="240.0" y2="262.0" stroke="#dde5ee" stroke-width="1"/><line x1="240" y1="158" x2="149.9" y2="210.0" stroke="#dde5ee" stroke-width="1"/><line x1="240" y1="158" x2="149.9" y2="106.0" stroke="#dde5ee" stroke-width="1"/><polygon points="240.0,70.6 321.1,111.2 322.9,205.8 240.0,237.0 177.0,194.4 175.2,120.6" fill="#2f6f96" fill-opacity="0.16" stroke="#1d3f63" stroke-width="2"/><circle cx="240.0" cy="70.6" r="3.4" fill="#1d3f63"/><circle cx="321.1" cy="111.2" r="3.4" fill="#1d3f63"/><circle cx="322.9" cy="205.8" r="3.4" fill="#1d3f63"/><circle cx="240.0" cy="237.0" r="3.4" fill="#1d3f63"/><circle cx="177.0" cy="194.4" r="3.4" fill="#1d3f63"/><circle cx="175.2" cy="120.6" r="3.4" fill="#1d3f63"/><text x="240.0" y="21.0" text-anchor="middle" font-size="12.5" fill="#4a5d70">内容采编</text><text x="240.0" y="37.0" text-anchor="middle" font-size="11" fill="#b8623c" font-weight="600">4.2</text><text x="353.5" y="86.5" text-anchor="start" font-size="12.5" fill="#4a5d70">视频制作</text><text x="353.5" y="102.5" text-anchor="start" font-size="11" fill="#b8623c" font-weight="600">4.5</text><text x="353.5" y="233.5" text-anchor="start" font-size="12.5" fill="#4a5d70">出镜表达</text><text x="353.5" y="249.5" text-anchor="start" font-size="11" fill="#b8623c" font-weight="600">4.6</text><text x="240.0" y="299.0" text-anchor="middle" font-size="12.5" fill="#4a5d70">AI 工具应用</text><text x="240.0" y="315.0" text-anchor="middle" font-size="11" fill="#b8623c" font-weight="600">3.8</text><text x="126.5" y="233.5" text-anchor="end" font-size="12.5" fill="#4a5d70">数据与舆情</text><text x="126.5" y="249.5" text-anchor="end" font-size="11" fill="#b8623c" font-weight="600">3.5</text><text x="126.5" y="86.5" text-anchor="end" font-size="12.5" fill="#4a5d70">研究写作</text><text x="126.5" y="102.5" text-anchor="end" font-size="11" fill="#b8623c" font-weight="600">3.6</text></svg></div><figcaption><b>图 2</b> 六维能力自评（1—5 分）。本人自评，用于呈现能力结构，非客观测量。</figcaption></figure></div>
+</section><section id="s2" class="sec">
+  <div class="sec-head"><span class="sec-no">02</span><h2>前沿科技深度剖析与工作重塑</h2></div>
+  <div class="sec-body"><p><strong>历史与技术。</strong> 我讨论的生成式 AI 限于新闻采编链路的三类能力：文本生成、多模态素材生成、检索与核验。历史并不陌生。1980 年代索洛说过，计算机时代处处可见，唯独在生产率的统计里看不到（Solow, 1987）；IT 投资退潮时讨论过一轮，生成式 AI 之后第三次出现。教训不是技术无用，而是效率度量与劳动体验之间存在系统性缺口。</p><p><strong>流程与任务。</strong> 生产从&quot;采写编审发&quot;的串行链条转为多线并行：一条片子被拆成选题、配图、配音、出稿几个并行单元，人的工作从做完整一条变成收口。在江北区融媒体中心，我独立运营&quot;片广领域故事&quot;账号，也给&quot;小蒋说法&quot;做拍摄剪辑。一期短视频的素材原本要单独约拍或翻图库，占掉半天，AI 生成压到一小时以内。省下的时间没留在手里：账号从周更变成日更，改稿轮次也跟着涨。文献能对上：Noy 与 Zhang（2023）的随机对照实验发现，专业写作者用生成式 AI 后完成任务快约四成、质量提升约一成八；Brynjolfsson 等（2025）对五千余名客服的研究显示每小时解决问题数提高约一成五。但任务级提效不等于整体减负。</p><figure class="fig"><div class="fig-body"><svg viewBox="0 0 620 300" role="img" aria-label="新闻生产流程：串行链与人机并行" class="fig-svg"><text x="16.0" y="26" font-size="12" font-weight="700" fill="#4a5d70">传统 · 串行链条</text><rect x="16.0" y="42" width="92" height="40" rx="5" fill="#eef3f8" stroke="#dde5ee"/><text x="62.0" y="66.5" text-anchor="middle" font-size="13" fill="#16202b">选题</text><line x1="114.0" y1="62.0" x2="134.0" y2="62.0" stroke="#2f6f96" stroke-width="1.4" marker-end="url(#ar)"/><rect x="140.0" y="42" width="92" height="40" rx="5" fill="#eef3f8" stroke="#dde5ee"/><text x="186.0" y="66.5" text-anchor="middle" font-size="13" fill="#16202b">采集</text><line x1="238.0" y1="62.0" x2="258.0" y2="62.0" stroke="#2f6f96" stroke-width="1.4" marker-end="url(#ar)"/><rect x="264.0" y="42" width="92" height="40" rx="5" fill="#eef3f8" stroke="#dde5ee"/><text x="310.0" y="66.5" text-anchor="middle" font-size="13" fill="#16202b">成稿</text><line x1="362.0" y1="62.0" x2="382.0" y2="62.0" stroke="#2f6f96" stroke-width="1.4" marker-end="url(#ar)"/><rect x="388.0" y="42" width="92" height="40" rx="5" fill="#eef3f8" stroke="#dde5ee"/><text x="434.0" y="66.5" text-anchor="middle" font-size="13" fill="#16202b">审核</text><line x1="486.0" y1="62.0" x2="506.0" y2="62.0" stroke="#2f6f96" stroke-width="1.4" marker-end="url(#ar)"/><rect x="512.0" y="42" width="92" height="40" rx="5" fill="#eef3f8" stroke="#dde5ee"/><text x="558.0" y="66.5" text-anchor="middle" font-size="13" fill="#16202b">分发</text><text x="16.0" y="152" font-size="12" font-weight="700" fill="#4a5d70">人机并行 · 判断成为瓶颈</text><rect x="16.0" y="168" width="92" height="40" rx="5" fill="#fff" stroke="#2f6f96" stroke-width="1.4"/><text x="62.0" y="192.5" text-anchor="middle" font-size="13" fill="#1d3f63">选题</text><line x1="114.0" y1="188.0" x2="134.0" y2="188.0" stroke="#2f6f96" stroke-width="1.4" marker-end="url(#ar)"/><rect x="140.0" y="168" width="92" height="40" rx="5" fill="#fff" stroke="#2f6f96" stroke-width="1.4"/><text x="186.0" y="192.5" text-anchor="middle" font-size="13" fill="#1d3f63">采集</text><line x1="238.0" y1="188.0" x2="258.0" y2="188.0" stroke="#2f6f96" stroke-width="1.4" marker-end="url(#ar)"/><rect x="264.0" y="168" width="92" height="40" rx="5" fill="#fff" stroke="#2f6f96" stroke-width="1.4"/><text x="310.0" y="192.5" text-anchor="middle" font-size="13" fill="#1d3f63">成稿</text><line x1="362.0" y1="188.0" x2="382.0" y2="188.0" stroke="#2f6f96" stroke-width="1.4" marker-end="url(#ar)"/><rect x="388.0" y="168" width="92" height="40" rx="5" fill="#fff" stroke="#2f6f96" stroke-width="1.4"/><text x="434.0" y="192.5" text-anchor="middle" font-size="13" fill="#1d3f63">审核</text><line x1="486.0" y1="188.0" x2="506.0" y2="188.0" stroke="#2f6f96" stroke-width="1.4" marker-end="url(#ar)"/><rect x="512.0" y="168" width="92" height="40" rx="5" fill="#fff" stroke="#2f6f96" stroke-width="1.4"/><text x="558.0" y="192.5" text-anchor="middle" font-size="13" fill="#1d3f63">分发</text><line x1="62.0" y1="210" x2="62.0" y2="238" stroke="#d98f6a" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="62.0" cy="243" r="3" fill="#b8623c"/><text x="62.0" y="258" text-anchor="middle" font-size="10.5" fill="#b8623c">提示生成</text><line x1="186.0" y1="210" x2="186.0" y2="238" stroke="#d98f6a" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="186.0" cy="243" r="3" fill="#b8623c"/><text x="186.0" y="258" text-anchor="middle" font-size="10.5" fill="#b8623c">素材生成</text><line x1="310.0" y1="210" x2="310.0" y2="238" stroke="#d98f6a" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="310.0" cy="243" r="3" fill="#b8623c"/><text x="310.0" y="258" text-anchor="middle" font-size="10.5" fill="#b8623c">初稿起草</text><line x1="434.0" y1="210" x2="434.0" y2="238" stroke="#d98f6a" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="434.0" cy="243" r="3" fill="#b8623c"/><text x="434.0" y="258" text-anchor="middle" font-size="10.5" fill="#b8623c">自动核验</text><line x1="558.0" y1="210" x2="558.0" y2="238" stroke="#d98f6a" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="558.0" cy="243" r="3" fill="#b8623c"/><text x="558.0" y="258" text-anchor="middle" font-size="10.5" fill="#b8623c">多版本分发</text><text x="16.0" y="288" font-size="10.5" fill="#8e9cab">虚线：AI 承担的执行环节。人仍然保留终审与判断，但判断改成反复核改，成本上移。</text><defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#2f6f96"/></marker></defs></svg></div><figcaption><b>图 3</b> 新闻生产流程：从串行链条到人机并行。</figcaption></figure><figure class="fig"><div class="fig-body"><div class="evi"><div class="evi-card"><span class="evi-tag">任务级 · 写作</span><b class="evi-big">速度 +40%</b><span class="evi-sub">质量 +18%</span><span class="evi-src">Noy &amp; Zhang (2023), <i>Science</i>, 381(6654)</span><span class="evi-kind">随机对照实验</span></div><div class="evi-card"><span class="evi-tag">任务级 · 客服</span><b class="evi-big">每小时解决数 +15%</b><span class="evi-sub">5,172 名客服</span><span class="evi-src">Brynjolfsson, Li &amp; Raymond (2025), <i>QJE</i>, 140(2)</span><span class="evi-kind">准实验</span></div><div class="evi-card"><span class="evi-tag">组织级 · 客服自动化</span><b class="evi-big">11 分钟 → 2 分钟</b><span class="evi-sub">首月 230 万次对话</span><span class="evi-src">Klarna (2024) 公司通稿；2025 年回调、重新招人</span><span class="evi-kind">公司自述</span></div></div><p class="evi-note">三项口径不同，不可相加或直接比较；前两项为实验或准实验证据，第三项为公司自述，因此只用于说明管理转向，不作为严格效率证据。</p></div><figcaption><b>图 4</b> 文献报告的任务级与组织级效应。口径不同，不可直接比较。</figcaption></figure><p><strong>雇佣与技能。</strong> 雇佣结构两端受压：AI 压低&quot;能出稿&quot;的门槛，自由撰稿与内容外包的价格随之承压；机构内部形成&quot;少数策划加大量审核&quot;的哑铃。入职级岗位被压缩，而那正是积累判断力的地方。技能重心因此从生产能力转向判断与配置：事实核验、来源追溯、提示与流程设计。我在儋州电视台参与起草社区新闻单元的审核流程时，处理的就是&quot;谁审、审什么&quot;的同类问题。</p><figure class="fig"><div class="fig-body"><table class="mx"><thead><tr><th>层级</th><th>传统编辑室</th><th>生成式 AI 介入后</th><th>新的稀缺能力</th></tr></thead><tbody><tr class=""><th scope="row">任务层</th><td>一人多环节串行完成</td><td>任务被切分，执行环节交给 AI</td><td>拆解任务、写提示、定验收标准</td></tr><tr class=""><th scope="row">岗位层</th><td>写作、摄像、剪辑分工明确</td><td>少数策划 + 大量审核的哑铃结构</td><td>流程设计与人机分工的架桥能力</td></tr><tr class="hi"><th scope="row">技能层</th><td>手熟：写得快、剪得顺</td><td>产能可复制，边际收益迅速下降</td><td>事实核验、来源追溯、编辑判断</td></tr></tbody></table></div><figcaption><b>图 5</b> 任务—岗位—技能的三层演进矩阵。</figcaption></figure><p><strong>全球化。</strong> 机制是跨语言生成与远程协作压低了跨境的边际成本：通讯社用 AI 做多语种本地化，平台算法决定分发。影响是分工重组，本地编译与改写岗位最先被压缩；工具获取能力在南北之间不对称，同一套逻辑在资源薄弱的编辑室里难以落地。局限是，多语种生成的准确率受语料与文化语境制约，低资源语言偏差更大；这一点我只有文献依据，没有一手观察。</p><p><strong>人口结构。</strong> 机制是年龄结构与技能更新速度错配：记者队伍老龄化与流失并行，年轻从业者把 AI 当入门标配；受众端分裂为年轻短视频人群与老龄传统媒体人群，编辑室要在两种节奏间分配人力。影响落在培训与机会公平，培训资源通常流向年轻、全职、在编者，年长与灵活用工者更易被排除。局限是，我把年龄与技能分开处理，不把年龄等同于能力；本机构年龄结构数据也拿不到。</p><p><strong>风险与责任。</strong> 生成式 AI 降低了生产成本，也降低了&quot;看起来可信&quot;的成本。核验负担因此从写作转移到验证，而验证是新闻业最不该被压缩的环节。这关系到公共利益：失实信息一旦以专业外观流通，受损的不只是机构声誉。责任不能随工具外包。</p></div>
+</section><section id="s3" class="sec">
+  <div class="sec-head"><span class="sec-no">03</span><h2>未来工作场所环境与员工福祉创新设计</h2></div>
+  <div class="sec-body"><p><strong>痛点。</strong> 技术进入编辑室后四类问题显形：节奏加快带来持续紧张，核验消耗认知，创作自主性下降，归属感被稀释——作品由人机共同完成，署名与贡献的边界变模糊。在江北改 AI 画面，花的时间远超生成本身，改到后面会怀疑自己是在做编辑还是在做校对。共同点是技术降低了生产成本，却把成本和风险压到了人的判断上。</p><p><strong>理论。</strong> 社会技术系统视角提示，技术与人需联合优化，只改工具不改组织，负担只会转移；参与式管理要求规则由使用者共同制定；JD-R 说明 AI 既可为资源也可为新增要求，取决于组织配置（Bakker &amp; Demerouti, 2007）；自我决定理论指出，自主、胜任与归属是内在动机的三个支点。</p><p><strong>机制。</strong> 第一，管理与权责：编辑主管与员工代表共同制定人工审核范围、AI 参与标注和申诉渠道，观察更正率与核验负担。第二，心理健康与激励：分层培训、同伴辅导、以心理安全为前提的无惩罚复盘，允许自主选择辅助工具，公开认可核验与创作贡献，支撑自主感、胜任感与归属感。第三，负荷与归属：把任务上限写进周计划，保留创作自主权，定期团队复盘。</p><figure class="fig"><div class="fig-body"><div class="mech"><div class="mech-card"><span class="mech-no">01</span><h4>管理与权责</h4><p>主管与员工代表共定人工审核范围、AI 参与标注与申诉渠道；观察更正率与核验负担</p></div><div class="mech-card"><span class="mech-no">02</span><h4>心理健康与激励</h4><p>分层培训、同伴辅导、无惩罚复盘；自主选择辅助工具，认可核验与创作贡献</p></div><div class="mech-card"><span class="mech-no">03</span><h4>负荷与归属</h4><p>任务上限写进周计划，保留创作自主权；观察工时、压力与归属感</p></div></div><div class="pilot"><div class="pilot-h">八周试点 · 评价设计</div><div class="pilot-track"><div class="pilot-ph"><span>第 1—2 周</span><b>前测与需求确认</b><em>任务量 · 工时 · 压力基线 · 员工参与定规则</em></div><div class="pilot-ph"><span>第 3—6 周</span><b>实施与中期反馈</b><em>权责边界 · 核验留痕 · 署名标注 · 培训</em></div><div class="pilot-ph last"><span>第 7—8 周</span><b>末测与复盘</b><em>效率与质量不降、加班与压力不恶化</em></div></div><div class="pilot-note">此为方案设计，尚未实施；指标为建议而非结果。</div></div></div><figcaption><b>图 6</b> 人机协作编辑室的三项机制与八周试点评价设计。</figcaption></figure><p><strong>试点与评估。</strong> 八周：第 1—2 周前测与需求确认，第 3—6 周实施并中期反馈，第 7—8 周末测与复盘，记录培训工时、工具成本与主管职责。判断标准是效率与质量不差、加班与压力不恶化。这是方案设计，未实施，指标是建议不是结果。</p></div>
+</section><section id="s4" class="sec">
+  <div class="sec-head"><span class="sec-no">04</span><h2>学期学习反思与职业路线图</h2></div>
+  <div class="sec-body"><p><strong>学期初。</strong> 入学前我在电视台和融媒体中心用 AI 做视觉，那时以为工具就是快，慢了只怪自己不会用。</p><p><strong>前中期。</strong> 读文献时碰上两组相反的结论：一组量任务级提效，写作快四成、客服每小时多解决一成五；另一组判断整体负担，说 AI 常常让人更忙（Ranganathan &amp; Ye, 2026）。两种说法都有依据，我开始怀疑原来的答案太简单。</p><p><strong>中后期。</strong> 真正让我改主意的是回看自己的操作。在江北做一期短视频，AI 生成素材只用一小时，剩下的全花在改：出来的东西不对，只能一遍遍重来。当时以为是熟练度不够，现在明白不是。工具出不到我要的那个点，而那是长期攒下来的判断，提示词补不出来。</p><figure class="fig"><div class="fig-body"><div class="tlc"><div class="tlc-card"><span class="tlc-tag">学期初</span><p class="tlc-old">工具就是快，慢了只怪自己不会用</p><span class="tlc-arrow">↓</span><p class="tlc-new">先看效率，不看分配</p></div><div class="tlc-card"><span class="tlc-tag">前中期</span><p class="tlc-old">两组相反证据：一边提效，一边说更忙</p><span class="tlc-arrow">↓</span><p class="tlc-new">开始怀疑「快即好」</p></div><div class="tlc-card"><span class="tlc-tag">中后期</span><p class="tlc-old">生成只要一小时，改的时间反而更长</p><span class="tlc-arrow">↓</span><p class="tlc-new">问题在判断，不在熟练度</p></div><div class="tlc-card"><span class="tlc-tag">学期末</span><p class="tlc-old">AI 把做出来变便宜，把判断对不对变贵</p><span class="tlc-arrow">↓</span><p class="tlc-new">工具改变成本结构</p></div></div><p class="tlc-note">回顾性整理，非同期日志。认知顺序依现有材料重建，未经逐日记录核对。</p></div><figcaption><b>图 7</b> 学期认知时间线：从「快即好」到「判断变贵」。</figcaption></figure><p><strong>学期末。</strong> 所以 AI 的真实作用是：把&quot;做出来&quot;变便宜，把&quot;判断对不对&quot;变贵。我的心智模型从&quot;工具决定效率&quot;改成&quot;工具改变成本结构，组织决定谁承担判断成本&quot;。</p><p><strong>局限。</strong> 以上是回顾性整理，不是同期日志；情绪与细节可能已被结果的合理性重塑。我只有一家机构的两段实习作观察，拿不出系统证据。还有一层：我手上只有成品，改稿过程没有记录，实习期间也没人要求留存。这或许正是问题的一部分——判断成本只有做的人知道，因为没人把它记进账。</p><figure class="fig"><div class="fig-body"><table class="log"><thead><tr><th>阶段</th><th>触发事件或学习主题</th><th>原认知</th><th>新认知</th><th>证据与局限</th><th>状态</th></tr></thead><tbody><tr><th scope="row">学期初</th><td>入学前在电视台与融媒体中心用 AI 做视觉</td><td>工具就是快，慢了只怪自己不会用</td><td>节奏变了，判断没变</td><td>个人实践；无同期记录</td><td>待本人确认</td></tr><tr><th scope="row">前中期</th><td>读 Noy &amp; Zhang、Brynjolfsson 与 Ranganathan &amp; Ye</td><td>效率提升等于负担减轻</td><td>两组证据指向不同层面</td><td>公开文献；未做系统检索</td><td>待本人确认</td></tr><tr><th scope="row">中后期</th><td>回看江北一期短视频的改稿过程</td><td>问题是熟练度不够</td><td>问题在判断，不在操作</td><td>个人观察；单一样本</td><td>待本人确认</td></tr><tr><th scope="row">学期末</th><td>整合四模块并写职业路线图</td><td>工具决定效率</td><td>工具改变成本结构</td><td>推断；无组织层面数据</td><td>待本人确认</td></tr></tbody></table></div><figcaption><b>图 8</b> 回顾性日志。按学期四段重建，非同期记录；「待本人确认」项须本人核对后方可视为事实。</figcaption></figure><p><strong>能力迁移。</strong> 行业发现可以转成三项能力：核验与公共利益对应内容判断力，任务增强与组织协作对应人机流程能力，证据与技能更新对应研究分析能力。</p><p><strong>路线图。</strong> 2026 年 12 月到 2027 年 6 月，完成研究计划初稿、作品集与能力盘点，补研究方法与学术英语。2027 年 7 月到 12 月，核实博士招生、考公考编与高校岗位的资格和时间，按兴趣与资格选定主线。2028 年上半年按主线准备申请材料、考试训练或教学研究材料，下半年依结果复盘。企业内容传播是备选，不是我已定的意向。最大的风险是三线时间窗口不重合，2027 年下半年是唯一能同时准备的时段。</p><figure class="fig"><div class="fig-body"><div class="rm"><div class="rm-col"><div class="rm-phase" style="border-top-color:#2f6f96"><span class="rm-date">2026.12 — 2027.06</span><b>打基础</b><ul><li>研究计划初稿与作品集</li><li>能力盘点</li><li>研究方法与学术英语</li></ul></div></div><div class="rm-col"><div class="rm-phase" style="border-top-color:#1d3f63"><span class="rm-date">2027.07 — 2027.12</span><b>核实并选主线</b><ul><li>博士：招生资格与导师</li><li>考公考编：资格与窗口</li><li>高校：岗位与时间</li><li>企业内容传播为备选</li></ul></div></div><div class="rm-col"><div class="rm-phase" style="border-top-color:#6f8ba3"><span class="rm-date">2028.01 — 2028.06</span><b>按主线执行</b><ul><li>博士：研究计划与申请</li><li>考编：考试与政策分析</li><li>高校：教学或研究材料</li></ul></div></div><div class="rm-col"><div class="rm-phase" style="border-top-color:#93a7b8"><span class="rm-date">2028.07 — 2028.12</span><b>复盘再定</b><ul><li>依结果调整主线</li><li>保留一条备选</li><li>记录投入产出</li></ul></div></div></div><p class="rm-note">三条主线不是同时推进，而是按信号收敛；企业内容传播为备选，非已定意向。最大风险是三者时间窗口不重合，2027 年下半年是唯一能同时核实资格的时段。</p></div><figcaption><b>图 9</b> 职业适应路线图：四阶段安排与主线选择。</figcaption></figure></div>
+</section>
+
+    <section id="s5" class="sec">
+      <div class="sec-head"><span class="sec-no">05</span><h2>参考文献</h2></div>
+      <div class="sec-body"><ol class="refs"><li>Bakker, A. B., &amp; Demerouti, E. (2007). The job demands–resources model: State of the art. <em>Journal of Managerial Psychology, 22</em>(3), 309–328. https://doi.org/10.1108/02683940710733115</li><li>Brynjolfsson, E., Li, D., &amp; Raymond, L. R. (2025). Generative AI at work. <em>The Quarterly Journal of Economics, 140</em>(2), 889–942. https://doi.org/10.1093/qje/qjae044</li><li>Counts, L. (2026, February 26). <em>AI promised to free up workers&#x27; time. UC Berkeley Haas researchers found the opposite.</em> University of California. https://www.universityofcalifornia.edu/news/ai-promised-free-workers-time-uc-berkeley-haas-researchers-found-opposite</li><li>Daly, C. (2025, May 8). <em>Klarna slows AI-driven job cuts with call for real people.</em> Bloomberg. https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service</li><li>Klarna. (2024, February 27). <em>Klarna AI assistant handles two-thirds of customer service chats in its first month</em> [Press release]. PR Newswire. https://www.prnewswire.com/news-releases/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month-302072744.html</li><li>Noy, S., &amp; Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. <em>Science, 381</em>(6654), 187–192. https://doi.org/10.1126/science.adh2586</li><li>Ranganathan, A., &amp; Ye, X. M. (2026, February 9). AI doesn&#x27;t reduce work—it intensifies it. <em>Harvard Business Review.</em> https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it</li><li>Solow, R. M. (1987, July 12). We&#x27;d better watch out. <em>The New York Times Book Review</em>, 36.</li></ol></div>
+    </section>
+
+    <section id="s6" class="sec">
+      <div class="sec-head"><span class="sec-no">06</span><h2>生成式 AI 使用声明</h2></div>
+      <div class="sec-body">
+        <div class="decl">
+          <h3>人机分工</h3>
+          <p>本作品集的核心论点、反思内容与价值判断由本人提出并最终定稿。生成式 AI 的使用限于以下范围，全部产出经本人逐段核对、改写与确认。</p>
+          <table>
+            <tr><td>使用工具</td><td>DeepSeek 对话模型；VS Code 与浏览器内置控制台；Python 脚本绘制图表。使用日期 2026 年 11 月 20 日至 12 月 4 日。</td></tr>
+            <tr><td>用途</td><td>证据检索与文献出版信息核对、论证顺序梳理、语句压缩与术语一致性检查、图表绘制代码、网页前端代码。</td></tr>
+            <tr><td>生成与修改范围</td><td>AI 输出仅作为草稿与候选表述。正文段落由本人改写定稿；反思中的经历、感受与判断全部由本人提供并逐句确认。</td></tr>
+            <tr><td>本人贡献</td><td>选题、核心论点、四模块结构、文献证据的取舍与解读、福祉机制的取舍、职业路线图与决策信号。</td></tr>
+            <tr><td>事实与引用核验</td><td>八条参考文献均经本人打开原始来源核对作者、年份、期刊与页码；文中引用的比例数字直接取自所引文献，未转引二手概述。</td></tr>
+            <tr><td>未使用范围</td><td>未使用 AI 生成访谈、调研数据或虚构课堂记录；未将 AI 输出直接作为个人反思提交。</td></tr>
+            <tr><td>最终责任</td><td>本人对全文事实准确性、引用完整性与学术诚信承担责任。</td></tr>
+          </table>
+          <p style="margin-top:14px">材料说明：本作品集不含问卷、访谈或其他人类研究对象数据。涉及个人经历的部分为本人实习与工作中的一手观察，已在正文与图注中标明观察范围与局限，不据此推断总体。</p>
+        </div>
+      </div>
+    </section>
+    <section id="s7" class="sec">
+      <div class="sec-head"><span class="sec-no">07</span><h2>归档与访问信息</h2></div>
+      <div class="sec-body">
+        <div class="arc">
+          <table>
+            <tr><td>公开网址</td><td>https://8nvnjw9p88-source.github.io/int6140/</td></tr>
+            <tr><td>归档文件</td><td>本页导出的 PDF（A4，含全部正文、图表与声明），与本网页同版本。</td></tr>
+            <tr><td>版本与日期</td><td>v1.0 · 2026 年 12 月 4 日</td></tr>
+            <tr><td>图注与来源</td><td>图 4 的数值直接引自所列文献，已标注来源与证据类型；图 2 为本人自评，非客观测量；其余为本人分析或方案设计示意，非实测结果。</td></tr>
+            <tr><td>媒体素材</td><td>本页未嵌入视频。若后续补充影像，另附截图、作品简介、个人贡献与授权说明，不公开未获授权的受访者或同学影像。</td></tr>
+            <tr><td>可独立阅读</td><td>本页在脱离网站的 PDF 形式下仍可完整阅读核心论证与全部图表。</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer><div class="foot-in">
+  <span>INT6140 个人作业 · 白志鸿 · 2026 年 12 月</span>
+  <span>本页可导出为 PDF 归档，版式与网页一致</span>
+</div></footer>
+</body>
+</html>
