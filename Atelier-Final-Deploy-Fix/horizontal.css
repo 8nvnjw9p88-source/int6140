@@ -1,0 +1,18 @@
+/* Horizontal exhibition, with native vertical reading on compact screens. */
+.horizontal-progress{display:none}
+@media(min-width:901px) and (min-height:700px){
+ html.horizontal{scroll-behavior:auto;scroll-snap-type:none;overflow:hidden}
+ html.horizontal body{overflow:hidden;margin:0;height:100vh;height:100dvh}
+ html.horizontal main{display:flex;flex-flow:row nowrap;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pinch-zoom}
+ html.horizontal main::-webkit-scrollbar{display:none}
+ html.horizontal .scene{flex:0 0 100%;width:100%;height:100%;min-height:0;scroll-snap-align:start;scroll-snap-stop:always}
+ html.horizontal .scene .art{translate:var(--horizontal-travel,0px) 0}
+ html.horizontal.paused .scene .art{translate:none}
+ html.horizontal .horizontal-progress{display:block;position:fixed;bottom:0;left:0;right:0;height:3px;background:#8274b12a;z-index:21;pointer-events:none}
+ html.horizontal .horizontal-progress i{display:block;height:100%;width:10%;background:linear-gradient(90deg,#a6c6da,#a693db,#e0b9dd);transform-origin:left;transform:scaleX(var(--horizontal-progress,1));transition:background .3s;box-shadow:0 0 9px #bfa9ec}
+ html.horizontal .bottom{padding-bottom:2px}
+ html.horizontal .home .bottom>span{white-space:normal}
+ html.horizontal .in-view .home-copy,html.horizontal .in-view .work-heading,html.horizontal .in-view .research-heading,html.horizontal .act.in-view .act-head,html.horizontal .act.in-view .burden-heading,html.horizontal .act.in-view .reflect-head,html.horizontal .act.in-view .closing-copy{animation-name:horizontal-arrive}
+ @keyframes horizontal-arrive{from{opacity:.25;translate:28px 0;filter:blur(5px)}to{opacity:1;translate:0 0;filter:none}}
+ html.horizontal.paused .horizontal-progress i{transition:none}
+}

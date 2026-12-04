@@ -1,0 +1,2 @@
+GitHub Pages 部署修复版
+将压缩包内文件与目录上传到仓库发布根目录，覆盖同名文件。不要把整个外层文件夹作为子目录上传。index.html 已包含所有 CSS 与 JavaScript，图片/艺术素材/视频仍使用原相对路径。保留 art、img（含 filmstrip）、media、report.html、PDF 文件。启用 Pages 后使用 Command+Shift+R 强制刷新。公开素材须先确认传播授权。

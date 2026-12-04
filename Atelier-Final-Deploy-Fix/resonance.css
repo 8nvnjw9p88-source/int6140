@@ -1,0 +1,30 @@
+/* Expressive, selection-driven motion for acts 06, 07 and 09. */
+.resonance-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#burden .tension{inset:12% 0 9% 28%;z-index:1}#burden .tension-sheet,#burden .tension>svg:not(.resonance-art),#burden .tension-center{display:none}
+#burden .resonance-art{filter:drop-shadow(0 10px 24px #b7a4f241)}
+.resonance-caption{position:absolute;left:50%;top:10%;transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:2px;pointer-events:none;color:#5a467c;text-shadow:0 1px 10px white}
+#burden .resonance-caption{color:#eee6ff;text-shadow:0 1px 10px #2b2142;top:11%;left:58%}
+#burden-options button,#balance-options button,#thought-steps button{transition:background .25s,box-shadow .25s,color .25s,scale .35s;touch-action:manipulation}
+#burden-options button.active{scale:1.07;box-shadow:0 0 28px #dac3ff9c,0 0 0 2px #f3e8ff75}
+#collaboration .balance-ring,#collaboration .balance-ribbon{display:none}
+#collaboration .balance-orb{width:var(--orb-size,29%);top:var(--orb-y,50%);left:var(--orb-x,50%);right:auto;transform:translate(-50%,-50%)!important;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1),box-shadow .5s;animation:orb-float 7s ease-in-out infinite alternate}
+#collaboration .human-orb{background:radial-gradient(circle at 30% 22%,#fff 1%,#f3e8ff 28%,#c6b1e9dc 61%,#fdf4ff 100%)}
+#collaboration .ai-orb{background:radial-gradient(circle at 30% 22%,#fff 1%,#e7f7ff 26%,#98bbdfe0 60%,#e6fff9 100%)}
+#collaboration .resonance-caption{top:7%;font-size:11px;letter-spacing:1.4px}
+#collaboration .balance-stage .resonance-art{filter:drop-shadow(0 8px 12px #8877bb45)}
+#balance-options button.active{scale:1.07;box-shadow:0 0 20px white,0 0 0 2px #af98d9b0}
+#reflection .thought-sheet{animation:none!important;background:transparent;border:none;box-shadow:none;overflow:visible;isolation:isolate;transform:none}
+#reflection .thought-sheet:before,#reflection .thought-sheet:after{display:none}
+#reflection .thought-sheet .resonance-art{inset:-14% -10%;width:120%;height:128%;z-index:-1;filter:drop-shadow(0 20px 25px #6f55973b)}
+#reflection .thought-sheet .thought-mark{z-index:0}
+#reflection #thought-text{max-width:83%;text-wrap:balance}
+#thought-steps button{position:relative;min-width:44px}
+#thought-steps button.active{color:#4e337f;scale:1.12}
+#thought-steps button.active i{box-shadow:0 0 0 3px #f9f3ffb0,0 0 22px #a386d8;background:#fff}
+.reflection-thread{position:absolute;left:3%;right:3%;top:14px;height:2px;background:#ffffffa8;z-index:-1;border-radius:3px;overflow:hidden}
+.reflection-thread span{display:block;height:100%;width:var(--completion,80%);background:linear-gradient(90deg,#b3a0db,#8565c1);transition:width .8s cubic-bezier(.2,.75,.2,1)}
+@media(max-width:900px),(max-height:699px){#burden .tension{inset:19% -12% 30% 0%;z-index:0}#burden .resonance-caption{display:none}#reflection #thought-text{max-width:100%}#reflection .thought-sheet .resonance-art{inset:-8% -5%;width:110%;height:116%}#collaboration .resonance-caption{top:2%;font-size:9px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){#collaboration .balance-orb,#burden-options button,#balance-options button,#thought-steps button,.reflection-thread span{transition:none!important;animation:none!important}}
+.paused #collaboration .balance-orb,.paused #burden-options button,.paused #balance-options button,.paused #thought-steps button,.paused .reflection-thread span{transition:none!important;animation:none!important}
+/* rAF interpolation already controls orb positions; avoid a CSS transition restarting every frame. */
+#collaboration .balance-orb{transition:box-shadow .5s!important}

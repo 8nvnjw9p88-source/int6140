@@ -1,0 +1,12 @@
+/* One continuous stage, not a strip of exposed page edges. */
+@media(min-width:901px) and (min-height:700px){
+ html.horizontal main{overflow:hidden;scroll-snap-type:none!important;scroll-behavior:auto!important;touch-action:pinch-zoom;overscroll-behavior:none;isolation:isolate;position:relative}
+ html.horizontal .scene{scroll-snap-align:none;scroll-snap-stop:normal;visibility:hidden;pointer-events:none;translate:var(--glide-align,0px) 0;opacity:var(--glide-alpha,1);z-index:var(--glide-z,0)}
+ html.horizontal .scene.glide-live{visibility:visible;pointer-events:auto}
+ html.horizontal main.passage-moving .scene{pointer-events:none}
+ html.horizontal main.passage-moving .scene>.passage-content,html.horizontal main.passage-moving .scene>.passage-heading{transition:none!important;animation:none!important;will-change:translate,opacity,scale}
+ html.horizontal .passage-bridge{display:none!important}
+ html.horizontal .scene>.bottom{transition:none!important}
+ html.horizontal .scene .art{transition:none!important}
+ html.horizontal .mast{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
