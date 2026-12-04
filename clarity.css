@@ -1,0 +1,50 @@
+/* Preserve the Atelier art direction. Increase legibility without adding heavy opaque cards. */
+#home .art-home{background-image:url('art/liquid-hd.webp')}
+#home .glimmer{opacity:.28;animation-duration:19s}
+#home .art-label{color:#302647;text-shadow:0 0 8px #fff,0 0 18px #fff}
+#home .art-label small{font-size:10px;letter-spacing:1.2px}
+#home .liquid-motion{transition:opacity .3s ease}
+#home .home-copy p{color:#413953}
+.scene .bottom{color:#423753;font-size:11px;letter-spacing:.75px}
+.burden-act .bottom{color:#f9efff}
+#works .reel-caption{color:#514463;font-size:10px}
+#works .film-tab small{color:#554568;font-size:10px}
+#works .film-tab span{font-weight:500}
+#works .film-tab:hover:not(.active){background:#fff4}
+#research .research-focus p,#collaboration .balance-info p{color:#403550}
+#research .node.active,#balance-options button[aria-pressed=true],#burden-options button[aria-pressed=true]{outline:1px solid #fff;box-shadow:0 0 0 2px #8f76cb80,0 5px 18px #6a4d9a25}
+#thought-steps button[aria-pressed=true] i{outline:2px solid #8061bd;outline-offset:3px}
+.passage-controls button{min-width:40px;min-height:36px}
+.pearl:focus-visible,.film-tab:focus-visible,.reel button:focus-visible,.node:focus-visible,.passage-controls button:focus-visible{outline:2px solid #59418e;outline-offset:3px}
+.modal.reading #excerpt-text{max-width:76ch;margin:0 auto;font-size:16px;line-height:1.9;color:#302a3d}
+.modal.reading #excerpt-text p{margin:0 0 1.15em}
+@media(min-width:901px) and (min-height:700px) and (max-height:820px){
+ html.horizontal #home .home-copy{top:17%;max-width:45%}
+ html.horizontal #home h1{font-size:clamp(78px,min(9.2vw,14.6vh),134px);margin:22px 0 19px}
+ html.horizontal #home h2{font-size:clamp(25px,4.1vh,35px);margin:12px 0}
+ html.horizontal #home .home-copy p{font-size:13px;line-height:1.8;margin:10px 0}
+ html.horizontal #home .pearl{margin-top:16px;min-height:44px;padding:11px 22px}
+ html.horizontal #works .cinema{top:15%;left:35%;right:7%}
+ html.horizontal #works .screen-wrap{width:min(100%,calc((100svh - 365px)*1.7778),710px)}
+ html.horizontal #works .reel,html.horizontal #works .reel-caption{width:min(100%,calc((100svh - 365px)*1.7778 + 15px),740px)}
+ html.horizontal #works .reel{margin:12px auto 0;padding-block:10px}
+ html.horizontal #works .film-nav{bottom:107px;left:35%;right:7%;gap:2%}
+ html.horizontal #works .film-tab{min-height:48px}
+ html.horizontal #works .work-heading{top:15%}
+ html.horizontal #archive .archive-space{bottom:19%}
+ html.horizontal #writing .paper-space{bottom:17%}
+}
+@media(max-width:900px){.scene .bottom{font-size:10px;letter-spacing:0}.modal.reading #excerpt-text{font-size:15px}.mast nav a{min-height:36px;display:flex!important;align-items:center}}
+@media(prefers-reduced-motion:reduce){#home .liquid-motion{display:none!important}}
+/* Reserve separate rows for reel captions and film selectors on short displays. */
+@media(min-width:901px) and (min-height:700px) and (max-height:820px){
+ html.horizontal #works .cinema{top:14.5%}
+ html.horizontal #works .screen-wrap{width:min(100%,calc((100svh - 410px)*1.7778),710px)}
+ html.horizontal #works .reel,html.horizontal #works .reel-caption{width:min(100%,calc((100svh - 410px)*1.7778 + 15px),740px)}
+ html.horizontal #works .film-nav{bottom:105px}
+}
+@media(min-width:901px) and (min-height:821px){
+ html.horizontal #works .film-nav{bottom:112px}
+ html.horizontal #works .screen-wrap{width:min(100%,calc((100svh - 390px)*1.7778),740px)}
+ html.horizontal #works .reel,html.horizontal #works .reel-caption{width:min(104%,calc((100svh - 390px)*1.7778 + 28px),768px)}
+}

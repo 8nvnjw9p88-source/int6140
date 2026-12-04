@@ -1,0 +1,20 @@
+/* The source artwork remains underneath as a no-script fallback. Only the first two scenes change. */
+#home .art-home{animation:none;transform:translate(var(--x),var(--y)) scale(1.035)}
+#home .liquid-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;opacity:0;transition:opacity .65s ease;}
+#home .liquid-motion.ready{opacity:1}
+#home .glimmer{animation-duration:16s;opacity:.65}
+#works .screen{isolation:isolate}
+#works #hero-frame{position:relative;z-index:0;transition:none;transform-origin:50% 50%}
+#works .screen .frame-out{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;pointer-events:none;transition:none}
+#works .screen:after{z-index:2}
+#works .screen-play,#works .screen-tag{z-index:3}
+#works .film-nav{--tab-x:0px;--tab-w:0px}
+#works .film-nav:after{content:'';position:absolute;left:0;bottom:-1px;width:var(--tab-w);height:2px;border-radius:3px;transform:translateX(var(--tab-x));background:linear-gradient(90deg,#b1a2e5,#7157ad 52%,#d0c1ec);box-shadow:0 0 10px #ac92e8a0;transition:transform .65s cubic-bezier(.22,.8,.2,1),width .65s cubic-bezier(.22,.8,.2,1);pointer-events:none}
+#works .film-tab{border-color:#b6a8d355;transition:transform .55s cubic-bezier(.22,.8,.2,1),background-color .45s,box-shadow .45s;border-radius:12px 12px 0 0}
+#works .film-tab.active{background:linear-gradient(180deg,#ffffff00,#ffffff55);border-color:transparent;transform:translateY(-5px)}
+#works .film-tab img{transition:filter .5s,box-shadow .5s}#works .film-tab:not(.active) img{filter:saturate(.85)}
+#works .film-tab.active img{box-shadow:0 5px 15px #7758ab42,0 0 10px #fff}
+#works .reel button .reel-out{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;pointer-events:none;z-index:1}
+#works .reel button span{z-index:2}
+.paused #works .film-nav:after,.paused #works .film-tab,.paused #works .film-tab img{transition:none!important}
+@media(prefers-reduced-motion:reduce){#home .liquid-motion,#works .film-nav:after,#works .film-tab{transition:none!important}}

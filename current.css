@@ -1,0 +1,28 @@
+/* P05 — living research network. Art remains raster; topology and light are live SVG. */
+#research .network{isolation:isolate}
+#research .network-aura{animation:none;background:radial-gradient(ellipse,#bbabe95e,transparent 70%);filter:blur(20px)}
+#research .membrane{inset:17% 20%;animation:none!important;transform:none;scale:1!important;filter:none!important;border:none;box-shadow:none;background:transparent;overflow:visible;pointer-events:none;z-index:3}
+#research .membrane-inner,#research .sparkle,#research .mesh,#research .links{display:none}
+#research .network-core{transform:none;inset:0;z-index:3;text-shadow:0 1px 12px #fff;color:#392c66}
+#research .network-core strong{font-size:clamp(54px,6.2vw,90px);letter-spacing:-.05em}
+#research .network-core span{letter-spacing:3px}
+#research .network-core small{letter-spacing:1.5px}
+#research .research-flow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;filter:drop-shadow(0 8px 18px #9384bb25)}
+#research .node{transition:background .5s,box-shadow .5s,scale .5s;min-height:53px;outline-offset:4px;z-index:4}
+#research .node.active{scale:1.06;background:linear-gradient(135deg,#fffffff2,#d7c7f0);box-shadow:inset 0 1px 8px white,0 0 24px #a99be866}
+#research .node:hover,#research .node:focus-visible{scale:1.11}
+#research .node i{box-shadow:0 0 13px #fff}
+#research .node.active i{background:radial-gradient(circle at 32% 24%,#fff,#c7b8f1 30%,#8872cf 58%,#e1f5f5 86%);box-shadow:0 0 20px #c1b2f6}
+#research .research-focus{background:linear-gradient(140deg,#fffc,#f7f2f9ba 65%,#f0eaf4a0);border-color:#fff;box-shadow:0 16px 46px #7966ae19;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#research .research-mode{position:absolute;left:50%;top:76%;transform:translateX(-50%);font-size:10px;letter-spacing:2px;color:#534376;text-align:center;white-space:nowrap;z-index:3;pointer-events:none}
+#research .research-mode:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#9171cb;vertical-align:2px;margin-right:8px;box-shadow:0 0 12px #fff}
+@media(min-width:901px) and (min-height:700px){
+ #research .network{left:23%;width:47%;top:23%;height:58%}
+ #research .research-heading{left:6.8%;top:16%}
+ #research .research-focus{right:5.5%;width:24%;top:26%}
+ #research .research-quote{bottom:104px}
+ /* Disable looped movement outside the actual exhibit, but keep adjacent scenes alive in transit. */
+ html.horizontal .scene.motion-dormant *,html.horizontal .scene.motion-dormant .art{animation-play-state:paused!important}
+}
+@media(max-width:900px),(max-height:699px){#research .research-mode{font-size:8px;letter-spacing:.8px}#research .node{min-height:39px}#research .network-core strong{font-size:46px}#research .network-core small{font-size:6px;letter-spacing:.6px}}
+@media(prefers-reduced-motion:reduce){#research .node{transition:none}}

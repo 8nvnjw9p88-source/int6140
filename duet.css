@@ -1,0 +1,17 @@
+/* Keep playback controls anchored; one restrained dissolve, no independent zoom/wipe. */
+#works .film-tab.active,#works .film-tab:hover{transform:none}
+#works .film-tab{transition:background-color .25s,box-shadow .25s}
+#works .film-nav:after{transition:transform .4s cubic-bezier(.22,.7,.2,1),width .4s cubic-bezier(.22,.7,.2,1)}
+#works .screen .duet-dissolve{mask-image:none;transform:none;object-fit:contain}
+#works .reel button{transition:opacity .25s,outline-color .25s}
+#works .reel button:hover,#works .reel button.active{transform:none;outline:2px solid #fff;box-shadow:0 0 0 1px #8e78c4}
+
+/* Labels are suspended inside a single shared translucent membrane. */
+#collaboration .balance-orb{width:29%;aspect-ratio:auto;min-height:0;padding:8px 0;background:none!important;border:none!important;border-radius:0;box-shadow:none!important;animation:none!important;transition:none!important;transform:translate(-50%,-50%) scale(var(--label-scale,1))!important;pointer-events:none;color:#382a56;text-shadow:0 1px 10px #fff,0 0 18px #fff}
+#collaboration .balance-orb strong{font-size:clamp(31px,3.4vw,51px);font-style:normal;letter-spacing:-1px}
+#collaboration .balance-orb small{font-size:9px;letter-spacing:1.5px;color:#594776}
+#collaboration .balance-orb span{font-size:11px;margin-top:6px;color:#49395f}
+#collaboration .balance-stage .resonance-art{filter:drop-shadow(0 15px 18px #7561a333)}
+#collaboration .resonance-caption{top:8%;color:#55436e}
+@media(max-width:900px),(max-height:699px){#collaboration .balance-orb strong{font-size:32px}#collaboration .balance-orb small,#collaboration .balance-orb span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#works .film-nav:after,#works .film-tab,#works .reel button{transition:none!important}}
